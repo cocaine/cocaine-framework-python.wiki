@@ -1,0 +1,1 @@
+Welcome to the cocaine-framework-python wiki!
