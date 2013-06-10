@@ -110,6 +110,11 @@ if __name__ == '__main__':
     for chunk in service.perform_sync('invoke', 'doIt', 'SomeMessage'):
         print('Response received - {0}'.format(chunk))
 ```
+We create service object through `Service` class by passing our echo-service name ('Echo') in `__init__` method. If something goes wrong (e.g. service not found, cocaine-runtime not running etc), there will be exception raised.
+Also we use synchronous API by invoking `service.perform_sync`. It returns chunk generator (actually only one chunk will be received - our message) and iterating over it.
+There are also asynchronous future-based API which will be described later.
+
+
 If all is done in right way there must be 'SomeMessage' message in stdout. Also cocaine-runtime log will contain
 something like (depending of your time and log settings):
 ```
