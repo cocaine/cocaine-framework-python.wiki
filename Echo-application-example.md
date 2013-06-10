@@ -60,7 +60,7 @@ log = Logger()
 
 def echo(request, response):
     message = yield request.read()
-    log.debug('Message received: \'{0}\'. Sending it back ...'.format(message))
+    log.debug('Message received: "{0}". Sending it back ...'.format(message))
     response.write(msgpack.dumps(message))
     response.close()
 
