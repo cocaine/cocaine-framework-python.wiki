@@ -7,12 +7,10 @@ Create python file 'echo.py' and place it to any path you want (e.g. /home/YOUR_
 We want to use cocaine logger and worker classes, so necessary import statements and shebang:    
 ```
 #!/usr/bin/env python
-import msgpack
 
 from cocaine.worker import Worker
 from cocaine.logging import Logger
 ```
-Purposes for which Msgpack is needed we describe later.
 
 Let's make global logger object:
 ```
@@ -51,7 +49,6 @@ W.run({'doIt': echo})
 Entire 'echo.py' file's content is:
 ```
 #!/usr/bin/env python
-import msgpack
 
 from cocaine.worker import Worker
 from cocaine.logging import Logger
