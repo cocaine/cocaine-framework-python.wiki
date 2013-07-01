@@ -25,8 +25,7 @@ really? Instead of this you can just type `message = yield request.read()` and t
 automatically like magic. From coroutine it will be sent `read()` request and program control returns with
 `message` variable filled with real message.
 
-To send response you have to invoke `write` method from `response` object (it is defined in your function signature)
-with msgpack packed object - `message` in our case. At last it's recommended to close response stream.
+To send response you have to invoke `write` method from `response` object (it is defined in your function signature) - `message` in our case. At last it's recommended to close response stream.
 
 At this point our function looks like this:    
 ```python
