@@ -103,7 +103,7 @@ from cocaine.services import Service
 
 if __name__ == '__main__':
     service = Service('Echo')
-    chunk = service.enque('doIt', 'SomeMessage').get()
+    chunk = service.enqueue('doIt', 'SomeMessage').get()
     print('Response received - {0}'.format(chunk))
 ```
 We create service object through `Service` class by passing our echo-service name ('Echo') in `__init__` method. If something goes wrong (e.g. service not found, cocaine-runtime not running etc), there will be exception raised.
