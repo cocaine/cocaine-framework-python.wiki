@@ -107,7 +107,7 @@ if __name__ == '__main__':
     print('Response received - {0}'.format(chunk))
 ```
 We create service object through `Service` class by passing our echo-service name ('Echo') in `__init__` method. If something goes wrong (e.g. service not found, cocaine-runtime not running etc), there will be exception raised.
-Also we use synchronous API by invoking `perform_sync` method from `service` object. It returns chunk generator (actually only one chunk will be received - our message) and iterating over it.
+Also we use synchronous API by invoking `enqueue` method from `service` object. It returns future-based object called `Chain` (actually only one chunk will be received - our message) which has synchronous `get` method that returns one pending chunk.
 There are also asynchronous future-based API which will be described later.
 
 
