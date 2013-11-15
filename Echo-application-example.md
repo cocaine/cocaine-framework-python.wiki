@@ -1,4 +1,4 @@
-To demonstrate how to write cocaine services or applications using python-framework let's write simple
+To demonstrate how to write cocaine applications using python-framework let's write simple
 echo-application that would send back any message that is sent to it and write some text to the log.
 
 ### Writing cocaine application
