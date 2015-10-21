@@ -9,7 +9,7 @@ We want to use cocaine logger and worker classes, so necessary import statements
 #!/usr/bin/env python
 
 from cocaine.worker import Worker
-from cocaine.logging import Logger
+from cocaine.logger import Logger
 ```
 
 Let's make global logger object:
@@ -100,11 +100,25 @@ Phew, it is done. Now out echo application is part of cocaine cloud! Let's use i
 ```python
 from cocaine.services import Service
 
+from tornado.gen import coroutine
+from tornado.ioloop import IOLoop
+
+service = Service('Echo')
+
+@coroutine
+def main():
+    # open new stream
+    channel = yield service.enqueue('doIt')
+    # send a chunk of data to the worker handler 
+    yield channel.tx.write('SomeMessage')
+    # close stream, no data will be sent from you anymore.
+    tx.close()
+    # read reply
+    chunk = yield channel.rx.get()
+    print('Response received - {0}'.format(chunk))
 
 if __name__ == '__main__':
-    service = Service('Echo')
-    chunk = service.enqueue('doIt', 'SomeMessage').get()
-    print('Response received - {0}'.format(chunk))
+    IOLoop.current().run_sync(main, timeout=5)
 ```
 We create service object through `Service` class by passing our echo-service name ('Echo') in `__init__` method. If something goes wrong (e.g. service not found, cocaine-runtime not running etc), there will be exception raised.
 Also we use synchronous API by invoking `enqueue` method from `service` object. It returns future-based object called `Chain` (actually only one chunk will be received - our message) which has synchronous `get` method that returns one pending chunk.
