@@ -71,9 +71,8 @@ runtime. There are some properties needed for it which all located in special fi
     "slave" : "echo.py"
 }
 ```
-There is only one property - slave - location of our application python file. Replace placeholder 'PATH_TO_APP' with real application absolute path.
-
-To start application you must provide some profile to it (profile.json):
+There is only one property - slave - location of our application python file.
+To start an application you must provide some profile for it (profile.json):
 ```
 {
     "pool-limit" : 4
@@ -91,7 +90,7 @@ At last only few steps left:
 
 
 ### Using
-Phew, it is done. Now out echo application is part of cocaine cloud! Let's use it in real application:
+Phew, it is done. Now our echo application is part of cocaine cloud! Let's use it in real application:
 ```python
 #!/usr/bin/env python
 
@@ -108,9 +107,9 @@ def main():
     channel = yield service.enqueue('doIt')
     # send a chunk of data to the worker handler 
     yield channel.tx.write('SomeMessage')
-    # close the stream, no data will be sent from you anymore.
+    # close the stream. To notify the worker, that we've finished our data stream.
     tx.close()
-    # read reply
+    # read a reply
     chunk = yield channel.rx.get()
     print('Response received - {0}'.format(chunk))
 
