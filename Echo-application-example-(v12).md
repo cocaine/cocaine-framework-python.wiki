@@ -44,7 +44,7 @@ W.run({'doIt': echo})
 ```
 
 Entire 'echo.py' file's content is:
-```
+```python
 #!/usr/bin/env python
 
 from cocaine.worker import Worker
