@@ -108,7 +108,7 @@ def main():
     # send a chunk of data to the worker handler 
     yield channel.tx.write('SomeMessage')
     # close the stream. To notify the worker, that we've finished our data stream.
-    tx.close()
+    yield channel.tx.close()
     # read a reply
     chunk = yield channel.rx.get()
     print('Response received - {0}'.format(chunk))
