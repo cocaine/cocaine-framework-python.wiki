@@ -37,9 +37,7 @@ def echo(request, response):
 ```
 
 
-Our function is ready, but who and how can invoke it? Answers are: anyone who needs it and through event system. To
-register function in event processing system you have to define event and bind function object as event handler. As
-example define 'doIt' event through `cocaine.worker.Worker` class:
+Our function is ready, but who and how can invoke it? Answers are: anyone who needs it and through event system. To register function in event processing system you have to define event and bind function object as event handler. As an example define 'doIt' event through `cocaine.worker.Worker` class:
 ```python
 W = Worker()
 W.run({'doIt': echo})
@@ -70,11 +68,10 @@ runtime. There are some properties needed for it which all located in special fi
 (manifest.json):
 ```
 {
-    "slave" : "PATH_TO_APP/echo.py"
+    "slave" : "echo.py"
 }
 ```
-There is only one property - slave - location of our application python file. Replace placeholder 'PATH_TO_APP' with
-real application absolute path.
+There is only one property - slave - location of our application python file. Replace placeholder 'PATH_TO_APP' with real application absolute path.
 
 To start application you must provide some profile to it (profile.json):
 ```
@@ -86,11 +83,9 @@ To start application you must provide some profile to it (profile.json):
 
 At last only few steps left:
  * Make out application executable: `chmod u+x echo.py`
- * Pack application into archive: `tar -czf echo.tar.gz echo.py`
- * Start cocaine-runtime daemon if it is not running (providing some config file to it of course). If you want to see
-  how logging option works, start cocaine-runtime as no-daemon.
+ * Start cocaine-runtime daemon if it is not running (providing some config file to it of course). If you want to see how logging option works, start cocaine-runtime as no-daemon.
  * Upload out application through cocaine-tools:
-    `cocaine-tool app upload --name Echo --manifest=manifest.json --package=echo.tar.gz`
+    `cocaine-tool app upload --name Echo --manifest=manifest.json`
  * Upload profile: `cocaine-tool profile upload --name EchoProfile --profile=profile.json`
  * Start out application: `cocaine-tool app start --name Echo --profile=EchoProfile`
 
@@ -98,6 +93,8 @@ At last only few steps left:
 ### Using
 Phew, it is done. Now out echo application is part of cocaine cloud! Let's use it in real application:
 ```python
+#!/usr/bin/env python
+
 from cocaine.services import Service
 
 from tornado.gen import coroutine
@@ -111,7 +108,7 @@ def main():
     channel = yield service.enqueue('doIt')
     # send a chunk of data to the worker handler 
     yield channel.tx.write('SomeMessage')
-    # close stream, no data will be sent from you anymore.
+    # close the stream, no data will be sent from you anymore.
     tx.close()
     # read reply
     chunk = yield channel.rx.get()
@@ -120,13 +117,11 @@ def main():
 if __name__ == '__main__':
     IOLoop.current().run_sync(main, timeout=5)
 ```
-We create service object through `Service` class by passing our echo-service name ('Echo') in `__init__` method. If something goes wrong (e.g. service not found, cocaine-runtime not running etc), there will be exception raised.
-Also we use synchronous API by invoking `enqueue` method from `service` object. It returns future-based object called `Chain` (actually only one chunk will be received - our message) which has synchronous `get` method that returns one pending chunk.
-There are also asynchronous future-based API which will be described later.
+We create service object through `Service` class by passing our echo-service name ('Echo') in `__init__` method. Services don't connect immediately, the conenction will be established, when we call it for the first time. If something goes wrong (e.g. service not found, cocaine-runtime not running etc), there will be exception raised.
+Also we use synchronous API by invoking `enqueue` method from `service` object. It returns future. 
+We can `yield` it and get the work done by Torando. The result of the future is a channel object, which represents session (a pair of streams) between you and the application. You can send commands via `tx` and read replies via `rx`. Every method returns a future, so you have to `yield` it. 
 
-
-If all is done in right way there must be 'SomeMessage' message in stdout. Also cocaine-runtime log will contain
-something like (depending of your time and log settings):
+If all is done in right way there must be 'SomeMessage' message in stdout. Also cocaine-runtime log will contain something like (depending of your time and log settings):
 ```
 [Mon Jun 10 17:46:25 2013] [DEBUG] app/Echo: Message received: 'SomeMessage'. Sending it back ...
 ```
